@@ -145,6 +145,19 @@ if(!cart.length){alert("Please add food to your cart!");return;}
 alert("Thank you! This is a demo checkout. No real order has been sent.");
 }
 render();
+</script><script>
+document.addEventListener("click", function(e) {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+
+  if (/checkout/i.test(btn.innerText)) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    window.location.href =
+    "https://docs.google.com/forms/d/e/1FAIpQLSeaP34dp_-DdeVKY0PDPfwK7PIMhMUs5Az2RxUUVnRRsT8sYg/viewform";
+  }
+}, true);
 </script>
 </body>
 </html>
