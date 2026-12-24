@@ -2,47 +2,104 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff6900">
 <title>KhaaloNaYaar</title>
 <style>
-body{margin:0;font-family:Arial;background:#fff5e9;color:#222}
-header{background:#ff6900;color:white;padding:24px}
-h1{margin:0}
-main{padding:15px}
-input{width:92%;padding:14px;border:1px solid #ddd;border-radius:12px}
-.item{background:white;padding:16px;margin:12px 0;border-radius:14px}
-button{background:#ff6900;color:white;border:0;padding:12px;border-radius:10px;font-weight:bold}
-footer{position:sticky;bottom:0;background:#222;color:white;padding:15px}
+*{box-sizing:border-box}
+body{margin:0;background:#fff9f3;font-family:Arial,sans-serif;color:#252525}
+header{background:#ff6900;color:white;padding:20px}
+h1{margin:8px 0;font-size:30px}
+h1 span{color:#ffe28a}
+main{padding:14px;padding-bottom:100px;max-width:850px;margin:auto}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:14px;font-size:16px}
+.banner{background:#252525;color:white;padding:22px;border-radius:20px;margin:16px 0}
+.banner h2{color:#ffbd65;font-size:30px;margin:10px 0}
+.categories{display:flex;gap:8px;overflow:auto;padding:8px 0}
+button{border:0;background:#ff6900;color:white;border-radius:10px;padding:11px;font-weight:bold;cursor:pointer}
+.categories button{background:#ffe7d1;color:#ad4100;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.food{background:white;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #0000000d}
+.food img{width:100%;height:130px;object-fit:cover;background:#ffe5cb}
+.info{padding:12px}
+.info h3{font-size:16px;margin:6px 0}
+.info small{color:#777}
+.info button{width:100%;margin-top:10px}
+.old{text-decoration:line-through;color:#999;font-size:12px}
+.offer{color:#d14c00;font-size:12px;font-weight:bold}
+.cart{background:white;padding:16px;border-radius:16px;margin-top:20px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#ff6900;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}
+footer button{background:white;color:#ff6900}
 </style>
 </head>
 <body>
 <header>
-<small>📍 Islamabad</small>
-<h1>KhaaloNaYaar</h1>
-<p>Bhook lagi hai? Khaalo Na Yaar!</p>
+<small>📍 Delivering in Islamabad · Demo</small>
+<h1>Khaalo<span>Na</span>Yaar</h1>
+Bhook lagi hai? Khaalo Na Yaar!
 </header>
 <main>
-<input placeholder="Search food..." oninput="show(this.value)">
-<h2>Popular Food</h2>
-<div id="menu"></div>
-<h2>Your Cart</h2>
-<div id="cart">Cart is empty</div>
-<p>Cash on Delivery</p>
+<input id="search" placeholder="Search burgers, pizza, biryani..." oninput="show()">
+<div class="banner">
+<small>🔥 SPECIAL DEMO OFFERS</small>
+<h2>Up to 20% OFF</h2>
+<p>Good food. Great deals.</p>
+<button onclick="category('Deals')">Explore Deals</button>
+</div>
+<h2>Categories</h2>
+<div class="categories">
+<button onclick="category('All')">🍽 All</button>
+<button onclick="category('Burger')">🍔 Burgers</button>
+<button onclick="category('Pizza')">🍕 Pizza</button>
+<button onclick="category('Desi')">🍚 Desi</button>
+<button onclick="category('Deals')">🔥 Deals</button>
+</div>
+<h2>Popular Restaurants</h2>
+<p style="color:#777">Sample restaurants and menus</p>
+<div class="grid" id="menu"></div>
+<div class="cart" id="cartSection">
+<h2>Your Order</h2>
+<div id="cart">Your cart is empty</div>
+<p id="bill"></p>
+<p>Payment: Cash on Delivery</p>
 <button onclick="order()">Place Demo Order</button>
+</div>
 </main>
-<footer id="total">Total: Rs. 0</footer>
+<footer>
+<b id="total">Rs. 0</b>
+<button onclick="document.getElementById('cartSection').scrollIntoView({behavior:'smooth'})">View Cart 🛒</button>
+</footer>
 <script>
 const foods=[
-["🍔 Zinger Burger",350],
-["🍕 Chicken Pizza",850],
-["🍚 Chicken Biryani",280],
-["🌯 Shawarma",220],
-["🍗 Chicken Karahi",1100],
-["🥤 Cold Drink",100]
+["Zinger Burger","Burger",350,0,"Burger House","photo-1568901346375-23c9450c58cd","🍔"],
+["Chicken Pizza","Pizza",850,0,"Pizza Corner","photo-1574071318508-1cdbab80d002","🍕"],
+["Chicken Biryani","Desi",280,350,"Desi Kitchen","photo-1563379091339-03b21ab4a4f8","🍚"],
+["Couple Burger Deal","Burger",899,1100,"Burger House","photo-1561758033-d89a9ad46330","🍔"],
+["Family Pizza Deal","Pizza",1999,2490,"Pizza Corner","photo-1513104890138-7c749659a591","🍕"],
+["Chicken Karahi","Desi",1100,0,"Desi Kitchen","photo-1603894584373-5ac82b2ae398","🍗"]
 ];
-let basket={};
-function show(q=""){
-document.getElementById("menu").innerHTML=foods.map((f,i)=>f[0].toLowerCase().includes(q.toLowerCase())?`<div class="item"><h3>${f[0]}</h3><p>Rs. ${f[1]}</p><button onclick="add(${i})">Add to Cart +</button></div>`:"").join("");
+let basket={},selected="All";
+function category(c){
+selected=c;
+show();
+document.getElementById("menu").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function show(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("menu").innerHTML=foods.map((f,i)=>{
+if(!f.join(" ").toLowerCase().includes(q))return "";
+if(selected!=="All"&&selected!==f[1]&&!(selected==="Deals"&&f[3]))return "";
+return `<div class="food">
+<img src="https://images.unsplash.com/${f[5]}?w=500&auto=format&fit=crop&q=80" alt="${f[0]}" onerror="this.style.display='none'">
+<div class="info">
+${f[3]?'<div class="offer">'+Math.round((1-f[2]/f[3])*100)+'% OFF</div>':''}
+<small>${f[4]}</small>
+<h3>${f[6]} ${f[0]}</h3>
+<b>Rs. ${f[2]}</b>
+${f[3]?'<span class="old"> Rs. '+f[3]+'</span>':''}
+<button onclick="add(${i})">Add to Cart +</button>
+</div></div>`;
+}).join("")||"No food found.";
 }
 function add(i){
 basket[i]=(basket[i]||0)+1;
@@ -53,23 +110,24 @@ if(basket[i]>0)basket[i]--;
 update();
 }
 function update(){
-let sum=0;
-let html="";
+let sum=0,count=0,html="";
 foods.forEach((f,i)=>{
 if(basket[i]){
-sum+=f[1]*basket[i];
-html+=`<p>${f[0]} × ${basket[i]} <button onclick="remove(${i})">−</button></p>`;
+sum+=f[2]*basket[i];
+count+=basket[i];
+html+=`<p>${f[0]} × ${basket[i]} — Rs. ${f[2]*basket[i]} <button onclick="remove(${i})">−</button></p>`;
 }
 });
-document.getElementById("cart").innerHTML=html||"Cart is empty";
-document.getElementById("total").innerText="Total: Rs. "+(sum?sum+100:0)+(sum?" (Delivery included)":"");
+document.getElementById("cart").innerHTML=html||"Your cart is empty";
+document.getElementById("bill").innerText=count?"Subtotal: Rs. "+sum+" | Delivery: Rs. 100":"";
+document.getElementById("total").innerText=count+" items | Rs. "+(count?sum+100:0);
 }
 function order(){
 if(!Object.values(basket).some(n=>n>0)){
 alert("Please select food first");
 return;
 }
-alert("Demo order confirmed! Shukriya Yaar! No real order sent.");
+alert("Demo order confirmed! No real order was sent. Shukriya Yaar!");
 basket={};
 update();
 }
