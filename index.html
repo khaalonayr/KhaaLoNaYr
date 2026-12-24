@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KhaaloNaYaar</title>
+<style>
+body{margin:0;font-family:Arial;background:#fff5e9;color:#222}
+header{background:#ff6900;color:white;padding:24px}
+h1{margin:0}
+main{padding:15px}
+input{width:92%;padding:14px;border:1px solid #ddd;border-radius:12px}
+.item{background:white;padding:16px;margin:12px 0;border-radius:14px}
+button{background:#ff6900;color:white;border:0;padding:12px;border-radius:10px;font-weight:bold}
+footer{position:sticky;bottom:0;background:#222;color:white;padding:15px}
+</style>
+</head>
+<body>
+<header>
+<small>📍 Islamabad</small>
+<h1>KhaaloNaYaar</h1>
+<p>Bhook lagi hai? Khaalo Na Yaar!</p>
+</header>
+<main>
+<input placeholder="Search food..." oninput="show(this.value)">
+<h2>Popular Food</h2>
+<div id="menu"></div>
+<h2>Your Cart</h2>
+<div id="cart">Cart is empty</div>
+<p>Cash on Delivery</p>
+<button onclick="order()">Place Demo Order</button>
+</main>
+<footer id="total">Total: Rs. 0</footer>
+<script>
+const foods=[
+["🍔 Zinger Burger",350],
+["🍕 Chicken Pizza",850],
+["🍚 Chicken Biryani",280],
+["🌯 Shawarma",220],
+["🍗 Chicken Karahi",1100],
+["🥤 Cold Drink",100]
+];
+let basket={};
+function show(q=""){
+document.getElementById("menu").innerHTML=foods.map((f,i)=>f[0].toLowerCase().includes(q.toLowerCase())?`<div class="item"><h3>${f[0]}</h3><p>Rs. ${f[1]}</p><button onclick="add(${i})">Add to Cart +</button></div>`:"").join("");
+}
+function add(i){
+basket[i]=(basket[i]||0)+1;
+update();
+}
+function remove(i){
+if(basket[i]>0)basket[i]--;
+update();
+}
+function update(){
+let sum=0;
+let html="";
+foods.forEach((f,i)=>{
+if(basket[i]){
+sum+=f[1]*basket[i];
+html+=`<p>${f[0]} × ${basket[i]} <button onclick="remove(${i})">−</button></p>`;
+}
+});
+document.getElementById("cart").innerHTML=html||"Cart is empty";
+document.getElementById("total").innerText="Total: Rs. "+(sum?sum+100:0)+(sum?" (Delivery included)":"");
+}
+function order(){
+if(!Object.values(basket).some(n=>n>0)){
+alert("Please select food first");
+return;
+}
+alert("Demo order confirmed! Shukriya Yaar! No real order sent.");
+basket={};
+update();
+}
+show();
+</script>
+</body>
+</html>
