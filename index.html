@@ -141,8 +141,11 @@ if(cart[i].qty<=0)cart.splice(i,1);
 updateCart();
 }
 function checkout(){
-if(!cart.length){alert("Please add food to your cart!");return;}
-alert("Thank you! This is a demo checkout. No real order has been sent.");
+  if(!cart.length){
+    alert("Please add food to your cart!");
+    return;
+  }
+  window.location.href = "https://docs.google.com/forms/d/e/1FAIpQLSeaP34dp_-DdeVKY0PDPfwK7PIMhMUs5Az2RxUUVnRRsT8sYg/viewform";
 }
 render();
 </script><script>
