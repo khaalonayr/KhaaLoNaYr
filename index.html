@@ -1,167 +1,150 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KhaaloNaYaar</title>
 <style>
-:root {
-  --pink:#E9A0B8;
-  --light:#FFF2F5;
-  --plum:#542039;
-  --rose:#B95D83;
-  --cream:#FFF9F3;
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);font-family:Arial,sans-serif;color:var(--plum)}
-header{background:var(--plum);color:white;padding:18px 16px;border-radius:0 0 24px 24px}
-.brand{font-size:25px;font-weight:900}
-.tag{font-size:12px;margin-top:5px;color:#ffdce8}
-.location{font-size:13px;margin-top:14px}
-main{padding:16px;max-width:850px;margin:auto}
-h2{font-size:20px;margin:22px 0 12px}
-.search{width:100%;padding:14px;border:1px solid #efc6d5;border-radius:14px;font-size:15px;background:white}
-.hero{margin-top:17px;background:linear-gradient(120deg,#542039,#9e5276);color:white;padding:23px;border-radius:20px}
-.hero h2{font-size:25px;margin:0 0 8px}
-.hero p{font-size:13px;line-height:1.5}
-.pill{display:inline-block;background:#ffe3ed;color:#542039;padding:8px 13px;border-radius:30px;font-size:12px;font-weight:bold}
-.categories{display:flex;gap:9px;overflow:auto;padding-bottom:5px}
-.category{white-space:nowrap;border:1px solid #edc3d3;padding:10px 15px;border-radius:30px;background:white;color:var(--plum);font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.food{background:white;border-radius:17px;overflow:hidden;box-shadow:0 4px 15px #54203912}
-.food img{width:100%;height:125px;object-fit:cover;background:#f8dce6}
-.info{padding:11px}
-.info h3{font-size:15px;margin:0 0 6px}
-.price{font-weight:bold;color:var(--rose);font-size:15px}
-.add{width:100%;margin-top:10px;border:0;background:var(--plum);color:white;padding:10px;border-radius:10px;font-weight:bold}
-.deal{background:#ffe3ed;padding:15px;border-radius:16px;margin:10px 0}
-.deal strong{font-size:16px}
-.cart{background:white;padding:16px;border-radius:18px;margin-top:20px;border:1px solid #f0d4df}
-.cart button{background:var(--rose);color:white;border:0;padding:12px;border-radius:10px;width:100%;font-weight:bold}
-.cartline{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f5e4ea;font-size:14px}
-footer{text-align:center;padding:25px;color:#8c6275;font-size:12px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.food img{height:160px}}
+body{margin:0;background:#fff7fa;color:#50203e;font-family:Arial,sans-serif;padding-bottom:85px}
+header{background:#65254f;color:white;padding:22px 18px}
+.logo{font-size:29px;font-weight:900}
+.tag{font-size:12px;margin-top:5px}
+.location{margin-top:18px;font-size:14px}
+main{max-width:1000px;margin:auto;padding:16px}
+input{width:100%;padding:15px;border:1px solid #e6b5cb;border-radius:15px;font-size:16px}
+.hero{margin-top:18px;border-radius:22px;padding:25px;background:linear-gradient(120deg,#65254f,#bb608b);color:white}
+.hero h1{font-size:30px;margin:12px 0}
+.hero p{line-height:1.6}
+h2{font-size:21px;margin-top:26px}
+nav{display:flex;gap:8px;overflow:auto}
+button{cursor:pointer;border:0;font-weight:bold;font-size:14px}
+nav button{white-space:nowrap;background:#f6dce8;color:#65254f;border-radius:30px;padding:12px 18px}
+nav button.active{background:#65254f;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.food{background:white;border-radius:18px;overflow:hidden;box-shadow:0 3px 15px #65254f15}
+.photo{height:145px;background:#f9dce9;position:relative;display:grid;place-items:center;font-size:60px}
+.photo img{position:absolute;width:100%;height:100%;object-fit:cover}
+.info{padding:12px}
+.info h3{font-size:16px;margin:0 0 8px}
+.price{font-weight:bold;color:#a23d70}
+.add{background:#65254f;color:white;padding:12px;border-radius:12px;width:100%;margin-top:12px}
+.deal{background:#f8d5e5;border-radius:18px;padding:18px;margin-bottom:12px}
+.cart{background:white;border-radius:20px;padding:18px;margin-top:25px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:12px 0;font-size:14px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{background:#f5d7e6;color:#65254f;border-radius:8px;padding:8px 12px}
+.checkout{width:100%;background:#65254f;color:white;border-radius:12px;padding:15px}
+.checkout:disabled{opacity:.5}
+.bottom{position:fixed;bottom:0;left:0;width:100%;background:#65254f;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.bottom button{background:white;color:#65254f;border-radius:10px;padding:10px}
+small{color:#876479;line-height:1.5}
+footer{text-align:center;padding:25px;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.photo{height:190px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">💗 KhaaloNaYaar</div>
-  <div class="tag">Bhook lagi hai? Khaalo Na Yaar!</div>
-  <div class="location">📍 Delivering in Islamabad</div>
+<div class="logo">KhaaloNaYaar 💗</div>
+<div class="tag">Bhook lagi hai? Khaalo Na Yaar!</div>
+<div class="location">📍 Islamabad • Trial service</div>
 </header>
-
 <main>
-<input class="search" id="search" placeholder="🔍 Search your favourite food..." oninput="render()">
-
+<input id="search" placeholder="🔍 Search your favourite food">
 <section class="hero">
-  <span class="pill">SPECIAL OFFER</span>
-  <h2>Good Food, Good Mood! 💕</h2>
-  <p>Delicious food, exciting deals aur tumhari favourite meals — sab aik jagah!</p>
+<strong>YOUR FOOD. YOUR MOOD.</strong>
+<h1>Craving something delicious?</h1>
+<p>Discover your favourite meals, all in one place.</p>
 </section>
-
-<h2>Today's Deals 🎁</h2>
+<h2>Special Deals 🎁</h2>
 <div class="deal">
-  <strong>🍔 Burger Combo</strong><br>
-  <span>2 Zinger Burgers + Fries — Rs. 899</span>
+<b>🍔 Burger Combo</b>
+<p>2 Zinger Burgers + Fries</p>
+<strong>Rs. 899</strong>
 </div>
 <div class="deal">
-  <strong>🍕 Pizza Family Deal</strong><br>
-  <span>Large Pizza + 2 Drinks — Rs. 1,999</span>
+<b>🍕 Pizza Family Deal</b>
+<p>Large Pizza + 2 Drinks</p>
+<strong>Rs. 1,999</strong>
 </div>
-
+<small>Sample offers, not currently available to order.</small>
 <h2>Explore Categories</h2>
-<div class="categories">
-  <button class="category" onclick="category('All')">All</button>
-  <button class="category" onclick="category('Burger')">🍔 Burgers</button>
-  <button class="category" onclick="category('Pizza')">🍕 Pizza</button>
-  <button class="category" onclick="category('Desi')">🍛 Desi</button>
-  <button class="category" onclick="category('Drinks')">🥤 Drinks</button>
-</div>
-
-<h2>Popular Food ❤️</h2>
-<div class="grid" id="foods"></div>
-
+<nav id="categories"></nav>
+<h2>Popular Food</h2>
+<div class="grid" id="menu"></div>
 <section class="cart" id="cart">
-<h2>🛒 Your Cart</h2>
-<div id="cartitems">Your cart is empty.</div>
-<p><b>Total: Rs. <span id="total">0</span></b></p>
-<button onclick="checkout()">Place Demo Order</button>
+<h2>🛒 Your Basket</h2>
+<div id="lines"></div>
+<p>Food subtotal: Rs. <b id="subtotal">0</b></p>
+<p>Estimated delivery: Rs. <span id="delivery">0</span></p>
+<h3>Total: Rs. <span id="total">0</span></h3>
+<button class="checkout" id="checkout" onclick="checkout()">Continue to Order</button>
+<p><small>Enter your selected food and quantity in the order form. Prices and availability are samples. Orders are not confirmed automatically.</small></p>
 </section>
 </main>
-
-<footer>
-KhaaloNaYaar © 2026<br>
-Made with ❤️ in Pakistan<br>
-Demo website — restaurants, prices and offers are samples.
-</footer>
-
+<footer>KhaaloNaYaar © 2026<br>Made with love in Pakistan 🇵🇰<br>Trial website — restaurant partners not yet confirmed.</footer>
+<div class="bottom">
+<b id="basket">0 items | Rs. 0</b>
+<button onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">View Cart 🛒</button>
+</div>
 <script>
 const foods=[
-{name:"Zinger Burger",price:350,cat:"Burger",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"},
-{name:"Chicken Pizza",price:850,cat:"Pizza",img:"https://images.unsplash.com/photo- pizza"},
-{name:"Chicken Biryani",price:280,cat:"Desi",img:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500"},
-{name:"Chicken Shawarma",price:220,cat:"Desi",img:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500"},
-{name:"Chicken Karahi",price:1100,cat:"Desi",img:"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500"},
-{name:"Cold Drink",price:100,cat:"Drinks",img:"https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500"}
+["Zinger Burger",350,"Burgers","🍔","1568901346375-23c9450c58cd"],
+["Chicken Pizza",850,"Pizza","🍕","1574071318508-1cdbab80d002"],
+["Chicken Biryani",280,"Desi","🍚","1563379091339-03246963d96c"],
+["Shawarma",220,"Snacks","🌯","1529006557810-274b9b2fc783"],
+["Chicken Karahi",1100,"Desi","🍲","1603894584373-5ac82b2ae398"],
+["Cold Drink",100,"Drinks","🥤","1544145945-f90425340c7e"]
 ];
-let cart=[];
-let selected="All";
-
-function category(c){selected=c;render()}
+const $=id=>document.getElementById(id);
+let selected="All",cart={};
+try{
+cart=JSON.parse(localStorage.getItem("knyBasket")||"{}")||{};
+}catch(e){}
 function render(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=foods.filter(f=>(selected==="All"||f.cat===selected)&&f.name.toLowerCase().includes(q));
-document.getElementById("foods").innerHTML=list.map(f=>`
-<div class="food">
-<img src="${f.img}" onerror="this.style.display='none'">
+$("categories").innerHTML=["All","Burgers","Pizza","Desi","Snacks","Drinks"].map(c=>`<button class="${selected===c?'active':''}" onclick="selectCat('${c}')">${c}</button>`).join("");
+let q=$("search").value.toLowerCase();
+$("menu").innerHTML=foods.map((f,i)=>({f,i})).filter(({f})=>(selected==="All"||f[2]===selected)&&f[0].toLowerCase().includes(q)).map(({f,i})=>`
+<article class="food">
+<div class="photo">${f[3]}<img loading="lazy" alt="${f[0]}" src="https://images.unsplash.com/photo-${f[4]}?w=600&fit=crop&auto=format" onerror="this.remove()"></div>
 <div class="info">
-<h3>${f.name}</h3>
-<div class="price">Rs. ${f.price}</div>
-<button class="add" onclick="add('${f.name}')">+ Add to Cart</button>
-</div></div>`).join("");
+<h3>${f[0]}</h3>
+<div class="price">Rs. ${f[1]}</div>
+<button class="add" onclick="change(${i},1)">+ Add to Cart</button>
+</div>
+</article>`).join("")||"<p>No food found.</p>";
+updateCart();
 }
-function add(name){
-let item=cart.find(x=>x.name===name);
-if(item)item.qty++;
-else cart.push({name,qty:1,price:foods.find(f=>f.name===name).price});
+function selectCat(c){
+selected=c;render();
+}
+function change(i,d){
+cart[i]=Math.max(0,(cart[i]||0)+d);
+try{localStorage.setItem("knyBasket",JSON.stringify(cart))}catch(e){}
 updateCart();
 }
 function updateCart(){
-let total=0;
-document.getElementById("cartitems").innerHTML=cart.length?cart.map((x,i)=>{
-total+=x.price*x.qty;
-return `<div class="cartline"><span>${x.name} × ${x.qty}</span><span>Rs. ${x.price*x.qty} <button onclick="removeItem(${i})">−</button></span></div>`;
-}).join(""):"Your cart is empty.";
-document.getElementById("total").innerText=total;
-}
-function removeItem(i){
-cart[i].qty--;
-if(cart[i].qty<=0)cart.splice(i,1);
-updateCart();
+let count=0,sum=0;
+$("lines").innerHTML=foods.map((f,i)=>{
+let n=cart[i]||0;
+if(!n)return "";
+count+=n;sum+=n*f[1];
+return `<div class="line"><span>${f[0]}<br>Rs. ${n*f[1]}</span><div class="qty"><button onclick="change(${i},-1)">−</button>${n}<button onclick="change(${i},1)">+</button></div></div>`;
+}).join("")||"Your basket is empty.";
+let fee=count?100:0;
+$("subtotal").textContent=sum;
+$("delivery").textContent=fee;
+$("total").textContent=sum+fee;
+$("basket").textContent=count+" items | Rs. "+sum;
+$("checkout").disabled=!count;
 }
 function checkout(){
-  if(!cart.length){
-    alert("Please add food to your cart!");
-    return;
-  }
-  window.location.href = "https://docs.google.com/forms/d/e/1FAIpQLSeaP34dp_-DdeVKY0PDPfwK7PIMhMUs5Az2RxUUVnRRsT8sYg/viewform";
+if(!foods.some((f,i)=>cart[i]>0))return;
+location.href="https://docs.google.com/forms/d/e/1FAIpQLSeaP34dp_-DdeVKY0PDPfwK7PIMhMUs5Az2RxUUVnRRsT8sYg/viewform";
 }
+$("search").oninput=render;
 render();
-</script><script>
-document.addEventListener("click", function(e) {
-  const btn = e.target.closest("button");
-  if (!btn) return;
-
-  if (/checkout/i.test(btn.innerText)) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-
-    window.location.href =
-    "https://docs.google.com/forms/d/e/1FAIpQLSeaP34dp_-DdeVKY0PDPfwK7PIMhMUs5Az2RxUUVnRRsT8sYg/viewform";
-  }
-}, true);
 </script>
 </body>
 </html>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KhaaloNaYaar</title><style>*{box-sizing:border-box}body{margin:0;background:#fff5f8;color:#532044;font:16px system-ui}header,footer{background:#65254f;color:white;padding:20px;text-align:center}h1{margin:0}main{max-width:900px;margin:auto;padding:16px}.hero{background:#f8d5e4;padding:24px;border-radius:20px}input{width:100%;padding:14px;border:1px solid #dbaac2;border-radius:12px;margin:16px 0;font:inherit}button,a.checkout{background:#702653;color:white;border:0;border-radius:12px;padding:12px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}nav{display:flex;gap:8px;overflow:auto;padding-bottom:12px}nav button{white-space:nowrap}.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item,.cart{background:white;border-radius:16px;padding:15px;box-shadow:0 2px 12px #65254f12}.emoji{font-size:58px;text-align:center;background:#fce5ef;border-radius:12px;padding:12px}.item h3{margin:10px 0}.item button{width:100%}.cart{margin:24px 0}.line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #eee}.line button{padding:6px 12px}.muted{font-size:13px;color:#79576c}.checkout{width:100%;text-align:center}footer{font-size:13px}</style></head><body><header><h1>KhaaloNaYaar</h1><div>Bhook lagi hai? Khaalo Na Yaar!</div></header><main><section class="hero"><h2>Good food, good mood! 💗</h2><p>Explore our sample menu.</p><strong>Islamabad • Demo menu</strong></section><input id="search" placeholder="Search your favourite food..." aria-label="Search food"><nav id="cats"></nav><h2>Popular food</h2><div class="menu" id="menu"></div><section class="cart"><h2>Your cart 🛒</h2><div id="lines"></div><h3 id="total"></h3><p class="muted">Sample prices only. Delivery fee and availability are not confirmed. Enter your food items and quantities again in the order form. This is a trial order system.</p><button class="checkout" id="checkout">Continue to order form</button></section></main><footer>KhaaloNaYaar • Trial website • No confirmed restaurant partners yet</footer><script>const items=[['Zinger Burger',350,'🍔','Burgers'],['Chicken Pizza',850,'🍕','Pizza'],['Chicken Biryani',280,'🍚','Desi'],['Shawarma',220,'🌯','Snacks'],['Chicken Karahi',1100,'🍲','Desi'],['Cold Drink',100,'🥤','Drinks']];let cat='All',cart={};try{cart=JSON.parse(localStorage.getItem('knyCart')||'{}')||{}}catch(e){}const $=id=>document.getElementById(id);function render(){ $('menu').innerHTML=items.map((x,i)=>({x,i})).filter(({x})=>(cat==='All'||x[3]===cat)&&x[0].toLowerCase().includes($('search').value.toLowerCase())).map(({x,i})=>`<article class="item"><div class="emoji">${x[2]}</div><h3>${x[0]}</h3><p>Rs. ${x[1]}</p><button onclick="change(${i},1)">Add +</button></article>`).join('')||'<p>No items found.</p>'; $('lines').innerHTML=items.map((x,i)=>cart[i]>0?`<div class="line"><span>${x[0]} × ${cart[i]}</span><span><button onclick="change(${i},-1)">−</button> <button onclick="change(${i},1)">+</button></span></div>`:'').join('')||'<p>Your cart is empty.</p>'; $('total').textContent='Food subtotal: Rs. '+items.reduce((s,x,i)=>s+x[1]*(cart[i]||0),0);$('checkout').disabled=!items.some((x,i)=>cart[i]>0);$('checkout').style.opacity=$('checkout').disabled?.5:1;}function change(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);try{localStorage.setItem('knyCart',JSON.stringify(cart))}catch(e){}render()}['All','Burgers','Pizza','Desi','Snacks','Drinks'].forEach(c=>{let b=document.createElement('button');b.textContent=c;b.onclick=()=>{cat=c;render()};$('cats').append(b)});$('search').oninput=render;$('checkout').onclick=()=>{location.href='https://docs.google.com/forms/d/e/1FAIpQLSeaP34dp_-DdeVKY0PDPfwK7PIMhMUs5Az2RxUUVnRRsT8sYg/viewform'};render();</script></body></html>
+  
