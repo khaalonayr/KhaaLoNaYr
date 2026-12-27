@@ -85,6 +85,8 @@ function update(){
 let count=0,sum=0;
 $("lines").innerHTML=foods.map((f,i)=>{let n=cart[i]||0;if(!n)return "";count+=n;sum+=n*f[1];return `<div class="line"><span>${f[0]} × ${n}<br>Rs. ${n*f[1]}</span><span><button onclick="change(${i},-1)">−</button> <button onclick="change(${i},1)">+</button></span></div>`}).join("")||"Your cart is empty.";
 let fee=count?100:0;
+  params.set("entry.886758657",qty);
+  params.set("entry.1492526055",$("total").textContent);
 $("subtotal").textContent=sum;$("fee").textContent=fee;$("total").textContent=sum+fee;
 $("basket").textContent=count+" items | Rs. "+sum;
 $("checkout").disabled=!count;
