@@ -6,87 +6,63 @@
 <title>KhaaloNaYaar</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff7fa;color:#50203e;font-family:Arial,sans-serif;padding-bottom:85px}
-header{background:#65254f;color:white;padding:22px 18px}
-.logo{font-size:29px;font-weight:900}
-.tag{font-size:12px;margin-top:5px}
-.location{margin-top:18px;font-size:14px}
-main{max-width:1000px;margin:auto;padding:16px}
-input{width:100%;padding:15px;border:1px solid #e6b5cb;border-radius:15px;font-size:16px}
-.hero{margin-top:18px;border-radius:22px;padding:25px;background:linear-gradient(120deg,#65254f,#bb608b);color:white}
-.hero h1{font-size:30px;margin:12px 0}
-.hero p{line-height:1.6}
-h2{font-size:21px;margin-top:26px}
+body{margin:0;background:#fff6fa;color:#54203f;font-family:Arial;padding-bottom:75px}
+header{background:#65254f;color:white;padding:22px}
+.logo{font-size:28px;font-weight:bold}
+main{max-width:950px;margin:auto;padding:16px}
+.hero{background:linear-gradient(120deg,#65254f,#bd6b91);color:white;padding:25px;border-radius:20px;margin:15px 0}
+input{width:100%;padding:14px;border:1px solid #e5b6ca;border-radius:12px;font-size:16px}
+h2{margin-top:25px}
 nav{display:flex;gap:8px;overflow:auto}
-button{cursor:pointer;border:0;font-weight:bold;font-size:14px}
-nav button{white-space:nowrap;background:#f6dce8;color:#65254f;border-radius:30px;padding:12px 18px}
+nav button{background:#f5dce8;color:#65254f;border:0;padding:12px 17px;border-radius:25px;white-space:nowrap}
 nav button.active{background:#65254f;color:white}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.food{background:white;border-radius:18px;overflow:hidden;box-shadow:0 3px 15px #65254f15}
-.photo{height:145px;background:#f9dce9;position:relative;display:grid;place-items:center;font-size:60px}
-.photo img{position:absolute;width:100%;height:100%;object-fit:cover}
-.info{padding:12px}
-.info h3{font-size:16px;margin:0 0 8px}
-.price{font-weight:bold;color:#a23d70}
-.add{background:#65254f;color:white;padding:12px;border-radius:12px;width:100%;margin-top:12px}
-.deal{background:#f8d5e5;border-radius:18px;padding:18px;margin-bottom:12px}
-.cart{background:white;border-radius:20px;padding:18px;margin-top:25px}
-.line{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:12px 0;font-size:14px}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{background:#f5d7e6;color:#65254f;border-radius:8px;padding:8px 12px}
-.checkout{width:100%;background:#65254f;color:white;border-radius:12px;padding:15px}
-.checkout:disabled{opacity:.5}
-.bottom{position:fixed;bottom:0;left:0;width:100%;background:#65254f;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;z-index:10}
-.bottom button{background:white;color:#65254f;border-radius:10px;padding:10px}
-small{color:#876479;line-height:1.5}
+.food,.cart{background:white;border-radius:17px;padding:13px;box-shadow:0 3px 12px #65254f15}
+.pic{height:115px;background:#f9e0eb;border-radius:12px;display:grid;place-items:center;font-size:55px;position:relative}
+.pic img{position:absolute;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.food button,.checkout{background:#65254f;color:white;border:0;border-radius:10px;padding:12px;width:100%;margin-top:10px}
+.price{font-weight:bold;color:#a13e70}
+.line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;gap:8px}
+.line button{padding:7px 12px;border:0;border-radius:8px;background:#f4dce8;color:#65254f}
+.deal{background:#f7dce8;padding:16px;border-radius:16px;margin:10px 0}
+.bottom{position:fixed;bottom:0;background:#65254f;color:white;width:100%;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.bottom button{background:white;color:#65254f;border:0;border-radius:10px;padding:10px}
+small{color:#85677a}
 footer{text-align:center;padding:25px;font-size:12px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.photo{height:190px}}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.pic{height:160px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">KhaaloNaYaar 💗</div>
-<div class="tag">Bhook lagi hai? Khaalo Na Yaar!</div>
-<div class="location">📍 Islamabad • Trial service</div>
+<div class="logo">💗 KhaaloNaYaar</div>
+<div>Bhook lagi hai? Khaalo Na Yaar!</div>
+<p>📍 Islamabad</p>
 </header>
 <main>
-<input id="search" placeholder="🔍 Search your favourite food">
+<input id="search" placeholder="🔍 Search food...">
 <section class="hero">
-<strong>YOUR FOOD. YOUR MOOD.</strong>
-<h1>Craving something delicious?</h1>
-<p>Discover your favourite meals, all in one place.</p>
+<h1>Good Food, Good Mood! 💕</h1>
+<p>Your favourite food, exciting deals and delicious meals.</p>
 </section>
-<h2>Special Deals 🎁</h2>
-<div class="deal">
-<b>🍔 Burger Combo</b>
-<p>2 Zinger Burgers + Fries</p>
-<strong>Rs. 899</strong>
-</div>
-<div class="deal">
-<b>🍕 Pizza Family Deal</b>
-<p>Large Pizza + 2 Drinks</p>
-<strong>Rs. 1,999</strong>
-</div>
-<small>Sample offers, not currently available to order.</small>
-<h2>Explore Categories</h2>
-<nav id="categories"></nav>
-<h2>Popular Food</h2>
+<h2>Today's Deals 🎁</h2>
+<div class="deal"><b>🍔 Burger Combo</b><p>2 Zinger Burgers + Fries — Rs. 899</p></div>
+<div class="deal"><b>🍕 Pizza Family Deal</b><p>Large Pizza + 2 Drinks — Rs. 1,999</p></div>
+<h2>Categories</h2>
+<nav id="cats"></nav>
+<h2>Popular Food ❤️</h2>
 <div class="grid" id="menu"></div>
 <section class="cart" id="cart">
-<h2>🛒 Your Basket</h2>
-<div id="lines"></div>
+<h2>🛒 Your Cart</h2>
+<div id="lines">Your cart is empty.</div>
 <p>Food subtotal: Rs. <b id="subtotal">0</b></p>
-<p>Estimated delivery: Rs. <span id="delivery">0</span></p>
+<p>Delivery fee: Rs. <b id="fee">0</b></p>
 <h3>Total: Rs. <span id="total">0</span></h3>
-<button class="checkout" id="checkout" onclick="checkout()">Continue to Order</button>
-<p><small>Enter your selected food and quantity in the order form. Prices and availability are samples. Orders are not confirmed automatically.</small></p>
+<button class="checkout" id="checkout" onclick="checkout()">Proceed to Checkout</button>
+<small>Sample prices. Orders require restaurant confirmation.</small>
 </section>
 </main>
-<footer>KhaaloNaYaar © 2026<br>Made with love in Pakistan 🇵🇰<br>Trial website — restaurant partners not yet confirmed.</footer>
-<div class="bottom">
-<b id="basket">0 items | Rs. 0</b>
-<button onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">View Cart 🛒</button>
-</div>
+<footer>KhaaloNaYaar © 2026<br>Made with ❤️ in Pakistan</footer>
+<div class="bottom"><b id="basket">0 items | Rs. 0</b><button onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">View Cart 🛒</button></div>
 <script>
 const foods=[
 ["Zinger Burger",350,"Burgers","🍔","1568901346375-23c9450c58cd"],
@@ -96,55 +72,38 @@ const foods=[
 ["Chicken Karahi",1100,"Desi","🍲","1603894584373-5ac82b2ae398"],
 ["Cold Drink",100,"Drinks","🥤","1544145945-f90425340c7e"]
 ];
+let cart={},cat="All";
 const $=id=>document.getElementById(id);
-let selected="All",cart={};
-try{
-cart=JSON.parse(localStorage.getItem("knyBasket")||"{}")||{};
-}catch(e){}
 function render(){
-$("categories").innerHTML=["All","Burgers","Pizza","Desi","Snacks","Drinks"].map(c=>`<button class="${selected===c?'active':''}" onclick="selectCat('${c}')">${c}</button>`).join("");
+$("cats").innerHTML=["All","Burgers","Pizza","Desi","Snacks","Drinks"].map(c=>`<button class="${cat===c?'active':''}" onclick="cat='${c}';render()">${c}</button>`).join("");
 let q=$("search").value.toLowerCase();
-$("menu").innerHTML=foods.map((f,i)=>({f,i})).filter(({f})=>(selected==="All"||f[2]===selected)&&f[0].toLowerCase().includes(q)).map(({f,i})=>`
-<article class="food">
-<div class="photo">${f[3]}<img loading="lazy" alt="${f[0]}" src="https://images.unsplash.com/photo-${f[4]}?w=600&fit=crop&auto=format" onerror="this.remove()"></div>
-<div class="info">
-<h3>${f[0]}</h3>
-<div class="price">Rs. ${f[1]}</div>
-<button class="add" onclick="change(${i},1)">+ Add to Cart</button>
-</div>
-</article>`).join("")||"<p>No food found.</p>";
-updateCart();
+$("menu").innerHTML=foods.map((f,i)=>({f,i})).filter(o=>(cat==="All"||o.f[2]===cat)&&o.f[0].toLowerCase().includes(q)).map(o=>`<article class="food"><div class="pic">${o.f[3]}<img src="https://images.unsplash.com/photo-${o.f[4]}?w=500&auto=format" onerror="this.remove()"></div><h3>${o.f[0]}</h3><div class="price">Rs. ${o.f[1]}</div><button onclick="change(${o.i},1)">+ Add to Cart</button></article>`).join("")||"No food found";
+update();
 }
-function selectCat(c){
-selected=c;render();
-}
-function change(i,d){
-cart[i]=Math.max(0,(cart[i]||0)+d);
-try{localStorage.setItem("knyBasket",JSON.stringify(cart))}catch(e){}
-updateCart();
-}
-function updateCart(){
+function change(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);update()}
+function update(){
 let count=0,sum=0;
-$("lines").innerHTML=foods.map((f,i)=>{
-let n=cart[i]||0;
-if(!n)return "";
-count+=n;sum+=n*f[1];
-return `<div class="line"><span>${f[0]}<br>Rs. ${n*f[1]}</span><div class="qty"><button onclick="change(${i},-1)">−</button>${n}<button onclick="change(${i},1)">+</button></div></div>`;
-}).join("")||"Your basket is empty.";
+$("lines").innerHTML=foods.map((f,i)=>{let n=cart[i]||0;if(!n)return "";count+=n;sum+=n*f[1];return `<div class="line"><span>${f[0]} × ${n}<br>Rs. ${n*f[1]}</span><span><button onclick="change(${i},-1)">−</button> <button onclick="change(${i},1)">+</button></span></div>`}).join("")||"Your cart is empty.";
 let fee=count?100:0;
-$("subtotal").textContent=sum;
-$("delivery").textContent=fee;
-$("total").textContent=sum+fee;
+$("subtotal").textContent=sum;$("fee").textContent=fee;$("total").textContent=sum+fee;
 $("basket").textContent=count+" items | Rs. "+sum;
 $("checkout").disabled=!count;
 }
 function checkout(){
-if(!foods.some((f,i)=>cart[i]>0))return;
-location.href="https://docs.google.com/forms/d/e/1FAIpQLSeaP34dp_-DdeVKY0PDPfwK7PIMhMUs5Az2RxUUVnRRsT8sYg/viewform";
+let chosen=foods.filter((f,i)=>cart[i]>0);
+if(!chosen.length)return;
+let names=chosen.map(f=>f[0]).join(", ");
+let qty=chosen.map(f=>cart[foods.indexOf(f)]).join(", ");
+let base="https://docs.google.com/forms/d/e/1FAIpQLSeaP34dp_-DdeVKY0PDPfwK7PIMhMUs5Az2RxUUVnRRsT8sYg/viewform?usp=pp_url";
+let params=new URLSearchParams();
+params.set("entry.212158465","KhaaloNaYaar");
+params.set("entry.2135174417",names);
+params.set("entry.886758657",qty);
+params.set("entry.1004352705","Cash on Delivery");
+location.href=base+"&"+params.toString();
 }
 $("search").oninput=render;
 render();
 </script>
 </body>
 </html>
-  
